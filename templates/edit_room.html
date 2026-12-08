@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Xonani tahrirlash</h1>
+<p class="subtitle">Xona ma’lumotlarini yangilash</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="welcome-card">
+    <h2>Xona № {{ room.room_number }}</h2>
+
+    <form method="POST" class="student-form">
+
+        <input
+            type="text"
+            name="room_number"
+            value="{{ room.room_number }}"
+            placeholder="Xona raqami"
+            required
+        >
+
+        <input
+            type="number"
+            name="capacity"
+            value="{{ room.capacity }}"
+            min="1"
+            placeholder="Xona sig‘imi"
+            required
+        >
+
+        <input
+            type="number"
+            name="monthly_fee"
+            value="{{ room.monthly_fee }}"
+            min="0"
+            step="1000"
+            placeholder="Oylik to‘lov"
+            required
+        >
+
+        <button type="submit">Saqlash</button>
+
+        <a href="{{ url_for('rooms') }}">Orqaga qaytish</a>
+
+    </form>
+</div>
+
+{% endblock %}

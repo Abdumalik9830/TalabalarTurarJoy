@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Talabalar to‘lovlari</h1>
+<p class="subtitle">Turar joy uchun oylik to‘lovlarni hisobga olish tizimi</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Jami tushgan to‘lov</h3>
+        <h1>{{ "{:,.0f}".format(total_paid) }}</h1>
+        <p>so‘m</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>To‘lovlar soni</h3>
+        <h1>{{ payments|length }}</h1>
+        <p>ta to‘lov</p>
+    </div>
+</div>
+
+<div class="welcome-card">
+    <h2>Yangi to‘lov qo‘shish</h2>
+
+    {% if students %}
+    <form method="POST" class="student-form">
+
+        <label>Talabani tanlang</label>
+        <select name="student_id" required>
+            <option value="">Talabani tanlang</option>
+
+            {% for student in students %}
+            <option value="{{ student.id }}">
+                {{ student.full_name }} ({{ student.student_id }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>To‘lov summasi (so‘m)</label>
+        <input
+            type="number"
+            name="amount"
+            placeholder="Masalan: 500000"
+            min="1"
+            step="1000"
+            required
+        >
+
+        <label>To‘lov sanasi</label>
+        <input
+            type="date"
+            name="payment_date"
+            required
+        >
+
+        <button type="submit">To‘lovni saqlash</button>
+    </form>
+
+    {% else %}
+    <p>Avval talabalar bo‘limidan talaba qo‘shing.</p>
+    {% endif %}
+</div>
+
+<div class="welcome-card">
+    <h2>To‘lovlar tarixi</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Talaba F.I.Sh.</th>
+                <th>Talaba ID</th>
+                <th>Summa</th>
+                <th>Sana</th>
+                <th>Holati</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ payment.full_name }}</td>
+                <td>{{ payment.student_id }}</td>
+                <td>{{ "{:,.0f}".format(payment.amount) }} so‘m</td>
+                <td>{{ payment.payment_date }}</td>
+                <td>
+                    <span style="color:green;font-weight:bold">
+                        {{ payment.status }}
+                    </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Hozircha to‘lovlar mavjud emas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

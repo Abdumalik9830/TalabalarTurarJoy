@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Talabalar boshqaruvi</h1>
+<p class="subtitle">Talabalarni ro‘yxatga olish va boshqarish</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="welcome-card">
+    <h2>Yangi talaba qo‘shish</h2>
+
+    <form method="POST" class="student-form">
+
+        <input type="text" name="full_name"
+               placeholder="Talabaning F.I.Sh." required>
+
+        <input type="text" name="student_id"
+               placeholder="Talaba ID raqami" required>
+
+        <input type="text" name="faculty"
+               placeholder="Fakultet nomi" required>
+
+        <input type="text" name="phone"
+               placeholder="Telefon raqami" required>
+
+        <button type="submit">Talabani qo‘shish</button>
+
+    </form>
+</div>
+
+<div class="welcome-card">
+    <h2>Talabalar ro‘yxati</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>F.I.Sh.</th>
+                <th>ID</th>
+                <th>Fakultet</th>
+                <th>Telefon</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ student.full_name }}</td>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.faculty }}</td>
+                <td>{{ student.phone }}</td>
+                <td>
+                    <a class="edit-btn"
+                       href="{{ url_for('edit_student', id=student.id) }}">
+                       Tahrirlash
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_student', id=student.id) }}"
+                          style="display:inline"
+                          onsubmit="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">
+                        <button class="delete-btn" type="submit">
+                            O‘chirish
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Hozircha talabalar mavjud emas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Bosh sahifa</h1>
+<p class="subtitle">Talabalar turar joyini boshqarish tizimi</p>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Jami talabalar</h3>
+        <h1>{{ total_students }}</h1>
+        <p>nafar talaba</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Jami xonalar</h3>
+        <h1>{{ total_rooms }}</h1>
+        <p>ta xona</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Band joylar</h3>
+        <h1>{{ occupied_places }}</h1>
+        <p>ta joy</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Bo‘sh joylar</h3>
+        <h1>{{ free_places }}</h1>
+        <p>ta joy</p>
+    </div>
+
+</div>
+
+<div class="stats" style="margin-top: 20px;">
+
+    <div class="stat-card">
+        <h3>Umumiy sig‘im</h3>
+        <h1>{{ total_capacity }}</h1>
+        <p>ta o‘rin</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Jami tushgan to‘lov</h3>
+        <h1>{{ "{:,.0f}".format(total_paid) }}</h1>
+        <p>so‘m</p>
+    </div>
+
+</div>
+
+<div class="welcome-card">
+    <h2>Tizim haqida</h2>
+
+    <p>
+        Ushbu tizim oliy ta’lim muassasasining talabalar turar joyini
+        boshqarish, talabalarni ro‘yxatga olish, xonalarga joylashtirish,
+        to‘lovlarni hisobga olish va umumiy hisobotlarni shakllantirish
+        uchun ishlab chiqilgan.
+    </p>
+
+    <p>
+        Barcha statistik ko‘rsatkichlar ma’lumotlar bazasidan avtomatik
+        ravishda olinadi.
+    </p>
+</div>
+
+{% endblock %}

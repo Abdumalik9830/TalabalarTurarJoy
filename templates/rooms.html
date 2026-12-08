@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Xonalar boshqaruvi</h1>
+<p class="subtitle">Talabalar turar joyidagi xonalarni boshqarish</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="welcome-card">
+    <h2>Yangi xona qo‘shish</h2>
+
+    <form method="POST" class="student-form">
+        <input type="text" name="room_number"
+               placeholder="Xona raqami" required>
+
+        <input type="number" name="capacity"
+               placeholder="Xona sig‘imi" min="1" required>
+
+        <input type="number" name="monthly_fee"
+               placeholder="Oylik to‘lov (so‘m)"
+               min="0" step="1000" required>
+
+        <button type="submit">Xona qo‘shish</button>
+    </form>
+</div>
+
+<div class="welcome-card">
+    <h2>Xonalar ro‘yxati</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Xona raqami</th>
+                <th>Sig‘imi</th>
+                <th>Band joylar</th>
+                <th>Bo‘sh joylar</th>
+                <th>Oylik to‘lov</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for room in rooms %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.room_number }}</td>
+                <td>{{ room.capacity }}</td>
+                <td>{{ room.occupied }}</td>
+                <td>{{ room.capacity - room.occupied }}</td>
+                <td>{{ "{:,.0f}".format(room.monthly_fee) }} so‘m</td>
+                <td>
+                    <a class="edit-btn"
+                       href="{{ url_for('edit_room', id=room.id) }}">
+                       Tahrirlash
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_room', id=room.id) }}"
+                          style="display:inline"
+                          onsubmit="return confirm('Xonani o‘chirmoqchimisiz?')">
+                        <button class="delete-btn" type="submit">
+                            O‘chirish
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Hozircha xonalar mavjud emas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

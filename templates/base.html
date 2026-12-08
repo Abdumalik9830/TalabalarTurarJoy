@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talabalar turar joyi boshqaruv tizimi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>TTJ SYSTEM</h2>
+    <p>Talabalar turar joyi</p>
+
+    <a href="/">🏠 Bosh sahifa</a>
+    <a href="/students">👨‍🎓 Talabalar</a>
+    <a href="/rooms">🏢 Xonalar</a>
+    <a href="/allocation">📋 Joy taqsimlash</a>
+    <a href="/payments">💳 To‘lovlar</a>
+    <a href="/reports">📊 Hisobotlar</a>
+</div>
+
+<div class="main-content">
+    <header>
+        <h2>Talabalar turar joyini boshqarish</h2>
+        <span>Administrator</span>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

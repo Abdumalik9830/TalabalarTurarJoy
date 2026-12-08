@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Tizim hisobotlari</h1>
+<p class="subtitle">Talabalar turar joyi faoliyati bo‘yicha umumiy statistika</p>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Jami talabalar</h3>
+        <h1>{{ total_students }}</h1>
+        <p>nafar talaba</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Jami xonalar</h3>
+        <h1>{{ total_rooms }}</h1>
+        <p>ta xona</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Band joylar</h3>
+        <h1>{{ occupied_places }}</h1>
+        <p>ta joy</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Bo‘sh joylar</h3>
+        <h1>{{ free_places }}</h1>
+        <p>ta joy</p>
+    </div>
+
+</div>
+
+<div class="stats" style="margin-top:20px;">
+
+    <div class="stat-card">
+        <h3>Umumiy sig‘im</h3>
+        <h1>{{ total_capacity }}</h1>
+        <p>ta o‘rin</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Jami to‘lovlar</h3>
+        <h1>{{ total_payments }}</h1>
+        <p>ta to‘lov</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Tushgan mablag‘</h3>
+        <h1>{{ "{:,.0f}".format(total_paid) }}</h1>
+        <p>so‘m</p>
+    </div>
+
+</div>
+
+<div class="welcome-card">
+    <h2>Talabalar turar joyi bo‘yicha xulosa</h2>
+
+    <table class="data-table">
+        <tr>
+            <th>Ko‘rsatkich</th>
+            <th>Natija</th>
+        </tr>
+
+        <tr>
+            <td>Jami talabalar soni</td>
+            <td>{{ total_students }} nafar</td>
+        </tr>
+
+        <tr>
+            <td>Jami xonalar soni</td>
+            <td>{{ total_rooms }} ta</td>
+        </tr>
+
+        <tr>
+            <td>Xonalarning umumiy sig‘imi</td>
+            <td>{{ total_capacity }} ta joy</td>
+        </tr>
+
+        <tr>
+            <td>Band joylar</td>
+            <td>{{ occupied_places }} ta</td>
+        </tr>
+
+        <tr>
+            <td>Bo‘sh joylar</td>
+            <td>{{ free_places }} ta</td>
+        </tr>
+
+        <tr>
+            <td>Jami tushgan to‘lov</td>
+            <td>{{ "{:,.0f}".format(total_paid) }} so‘m</td>
+        </tr>
+    </table>
+</div>
+
+{% endblock %}
