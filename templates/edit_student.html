@@ -3,43 +3,49 @@
 
 {% block content %}
 
-<h1>Xonani tahrirlash</h1>
-<p class="subtitle">Xona ma’lumotlarini yangilash</p>
+<h1>Talaba ma'lumotlarini tahrirlash</h1>
+<p class="subtitle">Talaba ma'lumotlarini yangilash</p>
 
 <div class="welcome-card">
-    <h2>Xona № {{ room.room_number }}</h2>
 
     <form method="POST" class="student-form">
+
+        <label>Talabaning F.I.Sh.</label>
         <input
             type="text"
-            name="room_number"
-            value="{{ room.room_number }}"
-            placeholder="Xona raqami"
+            name="full_name"
+            value="{{ student.full_name }}"
             required
         >
 
+        <label>Talaba ID raqami</label>
         <input
-            type="number"
-            name="capacity"
-            value="{{ room.capacity }}"
-            min="1"
-            placeholder="Xona sig‘imi"
+            type="text"
+            name="student_id"
+            value="{{ student.student_id }}"
             required
         >
 
+        <label>Fakultet</label>
         <input
-            type="number"
-            name="monthly_fee"
-            value="{{ room.monthly_fee }}"
-            min="0"
-            step="1000"
-            placeholder="Oylik to‘lov"
-            required
+            type="text"
+            name="faculty"
+            value="{{ student.faculty or '' }}"
+        >
+
+        <label>Telefon raqami</label>
+        <input
+            type="text"
+            name="phone"
+            value="{{ student.phone or '' }}"
         >
 
         <button type="submit">Saqlash</button>
-        <a href="{{ url_for('rooms') }}">Orqaga qaytish</a>
+
+        <a href="{{ url_for('students') }}">Ortga qaytish</a>
+
     </form>
+
 </div>
 
 {% endblock %}
